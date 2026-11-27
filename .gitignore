@@ -1,0 +1,6 @@
+bin/
+obj/
+BaseDeDatos/
+Reportes/
+*.db
+*.xlsx
