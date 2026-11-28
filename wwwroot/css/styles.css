@@ -1,0 +1,221 @@
+/* =========================================================
+   Farmacia R&R Rosi — Estilos propios
+   Complementa Bootstrap 5 con la identidad de marca.
+   ========================================================= */
+:root {
+  --color-institucional: #1F4E78;
+  --color-institucional-oscuro: #163957;
+  --color-institucional-suave: #E8F0F7;
+  --color-exito: #2E8B4F;
+  --color-peligro: #C0392B;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f8f9fa;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Utilidades de marca ---------- */
+.bg-institucional { background-color: var(--color-institucional) !important; }
+.bg-institucional-suave { background-color: var(--color-institucional-suave); }
+
+.btn-institucional {
+  background-color: var(--color-institucional);
+  border-color: var(--color-institucional);
+  color: #fff;
+}
+.btn-institucional:hover,
+.btn-institucional:focus {
+  background-color: var(--color-institucional-oscuro);
+  border-color: var(--color-institucional-oscuro);
+  color: #fff;
+}
+
+.btn-outline-institucional {
+  color: var(--color-institucional);
+  border-color: var(--color-institucional);
+  background-color: #fff;
+}
+.btn-outline-institucional:hover,
+.btn-outline-institucional:focus {
+  background-color: var(--color-institucional);
+  color: #fff;
+}
+
+/* ---------- Login ---------- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-institucional) 0%, var(--color-institucional-oscuro) 100%);
+}
+
+.login-card {
+  border-radius: 1rem;
+}
+
+.login-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-institucional-suave);
+  color: var(--color-institucional);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.btn-ojito {
+  border-color: #ced4da;
+  color: #6c757d;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  min-height: calc(100vh - 56px);
+  border-right: 1px solid #dee2e6;
+}
+
+.sidebar .nav-link {
+  color: #495057;
+  border-radius: .5rem;
+  margin-bottom: .25rem;
+  padding: .6rem 1rem;
+  transition: all .15s;
+}
+
+.sidebar .nav-link:hover {
+  background-color: var(--color-institucional-suave);
+  color: var(--color-institucional);
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--color-institucional);
+  color: #fff;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-facturas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+.tabla-facturas thead th {
+  background-color: var(--color-institucional);
+  color: #fff;
+  font-weight: 600;
+  padding: .75rem;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+.tabla-facturas tbody td {
+  padding: .6rem .75rem;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.tabla-facturas tbody tr:hover {
+  background-color: var(--color-institucional-suave);
+}
+
+.tabla-facturas tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.tabla-facturas tbody tr:nth-child(even):hover {
+  background-color: var(--color-institucional-suave);
+}
+
+/* Columna de código con estilo monoespaciado */
+.codigo-factura {
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  color: var(--color-institucional);
+}
+
+/* ---------- Mensajes ---------- */
+.mensaje-exito { color: var(--color-exito); }
+.mensaje-error { color: var(--color-peligro); }
+.mensaje-info { color: var(--color-institucional); }
+
+/* ---------- Accesibilidad ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-institucional);
+  outline-offset: 2px;
+}
+
+/* ---------- Contador de caracteres ---------- */
+.contador-caracteres {
+  font-size: .75rem;
+  color: #6c757d;
+  text-align: right;
+  margin-top: .15rem;
+}
+.contador-caracteres.cerca-limite { color: #e67e22; }
+.contador-caracteres.limite { color: var(--color-peligro); font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .sidebar {
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #dee2e6;
+  }
+}
+
+/* ---------- Tarjetas por mes (filtro visual del listado) ---------- */
+.tarjetas-meses {
+  display: flex;
+  align-items: flex-end;          /* las barras "crecen" desde la línea base */
+  gap: 10px;
+  padding: 0 4px;
+  border-bottom: 6px solid #12333f;   /* la línea base del gráfico */
+  overflow-x: auto;                   /* con 60 facturas hay muchos meses: scroll lateral */
+}
+
+.tarjeta-mes {
+  flex: 0 0 auto;
+  min-width: 110px;
+  max-width: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 12px 14px;
+  border: none;
+  text-align: left;
+  color: #22333b;
+  background: #cfd8dc;
+  /* esquina superior derecha cortada, como en la referencia */
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  cursor: pointer;
+  transition: filter .15s ease;
+}
+
+.tarjeta-mes .num { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.tarjeta-mes .etq { font-size: .8rem;  font-weight: 600; }
+
+.tarjeta-mes.total  { background: #12333f; color: #fff; }  /* tarjeta "Todas" */
+.tarjeta-mes.activa { background: #0e7c86; color: #fff; }  /* mes seleccionado */
+.tarjeta-mes:hover  { filter: brightness(1.1); }
+.tarjeta-mes:focus-visible { outline: 3px solid #0e7c86; outline-offset: 2px; }
+
+/* Meses sin facturas: tarjeta apagada y no clicable */
+.tarjeta-mes.deshabilitada {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.tarjeta-mes.deshabilitada:hover { filter: none; }
