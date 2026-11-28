@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmacia R&R Rosi - Mesa de Partes Digital</title>
+  
+    <!-- Icono de pestaña: al declararlo, el navegador deja de pedir /favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <meta name="description" content="Gestión de facturas de proveedores - Farmacia R&R Rosi">
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="pantalla-login" class="login-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="card shadow-lg border-0 login-card">
+            <div class="card-body p-4 p-lg-5">
+              <div class="text-center mb-4">
+                <div class="login-logo">
+                  <i class="bi bi-capsule-pill"></i>
+                </div>
+                <h1 class="h4 fw-bold mb-1">Farmacia R&R Rosi</h1>
+                <p class="text-muted small mb-0">Mesa de Partes Digital</p>
+                <p class="text-muted small">"Tu salud, nuestra prioridad"</p>
+              </div>
+
+                            <form id="form-login" novalidate>
+                <div class="mb-3">
+                  <label for="login-usuario" class="form-label small fw-semibold">Usuario</label>
+                  <input type="text" class="form-control" id="login-usuario"
+                         autocomplete="username" required maxlength="30">
+                  <div class="form-text">3 a 30 caracteres, sin espacios.</div>
+                  <div class="invalid-feedback" id="error-login-usuario"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="login-clave" class="form-label small fw-semibold">Contraseña</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="login-clave"
+                           autocomplete="current-password" required maxlength="60">
+                    <button type="button" class="btn btn-outline-secondary btn-ojito"
+                            onclick="alternarClave('login-clave', this)"
+                            aria-label="Mostrar u ocultar contraseña">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="form-text">Mínimo 15 caracteres. Se aceptan espacios y símbolos (ñ, 🔥, ╩); no caracteres de control.</div>
+                  <div class="invalid-feedback" id="error-login-clave"></div>
+                </div>
+
+                <button type="submit" class="btn btn-institucional w-100 fw-semibold">
+                  <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+                </button>
+
+                <p id="login-mensaje" class="mt-3 small fw-semibold text-center" role="status" aria-live="polite"></p>
+
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APLICACIÓN (oculta hasta login) ============ -->
+  <div id="aplicacion" hidden>
+
+    <!-- Barra superior -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-institucional sticky-top">
+      <div class="container-fluid px-3">
+        <a class="navbar-brand fw-bold" href="#">
+          <i class="bi bi-capsule-pill me-2"></i>Farmacia R&R Rosi
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-white small d-none d-md-inline">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="usuario-actual"></span>
+            <span id="rol-actual" class="badge bg-light text-dark ms-2"></span>
+          </span>
+          <button class="btn btn-sm btn-outline-light" onclick="cerrarSesion()">
+            <i class="bi bi-box-arrow-right"></i> Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 bg-light sidebar py-3">
+          <ul class="nav nav-pills flex-column" id="menu-principal">
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-listar">
+                <i class="bi bi-list-ul me-2"></i>Listar facturas
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-registrar">
+                <i class="bi bi-plus-circle me-2"></i>Registrar nueva
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-buscar">
+                <i class="bi bi-search me-2"></i>Buscar
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-ordenar">
+                <i class="bi bi-sort-down me-2"></i>Ordenar
+              </button>
+            </li>
+            <li class="nav-item permiso-modificar">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-modificar">
+                <i class="bi bi-pencil-square me-2"></i>Modificar
+              </button>
+            </li>
+            <li class="nav-item permiso-eliminar">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-eliminar">
+                <i class="bi bi-trash me-2"></i>Eliminar
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-exportar">
+                <i class="bi bi-file-earmark-excel me-2"></i>Exportar a Excel
+              </button>
+            </li>
+            <li class="nav-item permiso-auditoria">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-auditoria">
+                <i class="bi bi-journal-text me-2"></i>Auditoría
+              </button>
+            </li>
+            <li class="nav-item permiso-usuarios">
+              <button class="nav-link w-100 text-start" data-seccion="seccion-usuarios">
+                <i class="bi bi-people me-2"></i>Gestión de usuarios
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Contenido principal -->
+        <main class="col-md-9 col-lg-10 p-4">
+
+         <!-- LISTAR -->
+          <section id="seccion-listar" class="seccion">
+            <h2 class="mb-1">Facturas de proveedores</h2>
+            <p class="text-muted small mb-2" id="resumen-meses">Cargando resumen…</p>
+            <div id="tarjetas-anios" class="tarjetas-meses mb-2"
+                 role="group" aria-label="Filtrar facturas por año"></div>
+            <p id="titulo-meses" class="small fw-semibold mb-1" hidden></p>
+            <div id="tarjetas-meses" class="tarjetas-meses mb-3"
+                 role="group" aria-label="Filtrar facturas por mes" hidden></div>
+            <p class="text-muted small">
+              Paso 1: clic en un año · Paso 2: clic en un mes · clic de nuevo = quitar el filtro.
+            </p>
+            <div id="tabla-listar"></div>
+          </section>
+
+          <!-- REGISTRAR -->
+          <section id="seccion-registrar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-plus-circle me-2"></i>Registrar nueva factura</h2>
+            <div class="alert alert-info">
+              <i class="bi bi-info-circle me-1"></i>
+              El código se genera automáticamente. El próximo código será:
+              <strong id="codigo-siguiente"></strong>
+            </div>
+            <form id="form-registrar" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label for="reg-ruc" class="form-label">RUC del proveedor *</label>
+                <input type="text" class="form-control" id="reg-ruc"
+                       inputmode="numeric" maxlength="11" required>
+                <div class="form-text">11 dígitos, prefijo 10/15/17/20, sin "00".</div>
+                <div class="invalid-feedback" id="error-reg-ruc"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-proveedor" class="form-label">Razón social / Proveedor *</label>
+                <input type="text" class="form-control" id="reg-proveedor"
+                       maxlength="100" required>
+                <div class="form-text">Solo letras. 3 a 100 caracteres.</div>
+                <div class="invalid-feedback" id="error-reg-proveedor"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-fecha" class="form-label">Fecha de factura</label>
+                <input type="text" class="form-control" id="reg-fecha"
+                       placeholder="DD-MM-AAAA o AAAA-MM-DD (Enter = hoy)" maxlength="10">
+                <div class="form-text">Desde 1999 hasta hoy. Enter = fecha actual.</div>
+                <div class="invalid-feedback" id="error-reg-fecha"></div>
+              </div>
+              <div class="col-12">
+                <label for="reg-observacion" class="form-label">Observación</label>
+                <input type="text" class="form-control" id="reg-observacion"
+                       placeholder="Opcional (mín. 2 palabras si se escribe)" maxlength="60">
+                <div class="form-text">Solo letras, 5 a 60 caracteres si se escribe.</div>
+                <div class="invalid-feedback" id="error-reg-observacion"></div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-institucional">
+                  <i class="bi bi-check-circle me-1"></i>Registrar factura
+                </button>
+              </div>
+              <div class="col-12">
+                <p id="resultado-registrar" class="fw-semibold" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </section>
+
+          <!-- BUSCAR -->
+          <section id="seccion-buscar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-search me-2"></i>Buscar factura</h2>
+            <ul class="nav nav-tabs mb-3" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#buscar-codigo">
+                  Por código
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#buscar-proveedor">
+                  Por proveedor
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="buscar-codigo">
+                <form id="form-buscar-codigo" class="row g-2">
+                  <div class="col-md-8">
+                    <input type="text" class="form-control" id="buscar-codigo-input"
+                           placeholder="Ej. F001-9999" maxlength="20" required>
+                  </div>
+                  <div class="col-md-4">
+                    <button type="submit" class="btn btn-institucional w-100">
+                      <i class="bi bi-search me-1"></i>Buscar
+                    </button>
+                  </div>
+                </form>
+                <div id="resultado-buscar-codigo" class="mt-3"></div>
+              </div>
+              <div class="tab-pane fade" id="buscar-proveedor">
+                <form id="form-buscar-proveedor" class="row g-2">
+                  <div class="col-md-8">
+                    <input type="text" class="form-control" id="buscar-proveedor-input"
+                           placeholder="Ej. drogueria (ignora tildes)" maxlength="100" required>
+                  </div>
+                  <div class="col-md-4">
+                    <button type="submit" class="btn btn-institucional w-100">
+                      <i class="bi bi-search me-1"></i>Buscar
+                    </button>
+                  </div>
+                </form>
+                <div id="resultado-buscar-proveedor" class="mt-3"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORDENAR -->
+          <section id="seccion-ordenar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-sort-down me-2"></i>Ordenar y listar</h2>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6 col-lg-3">
+                <button class="btn btn-outline-institucional w-100" onclick="ordenar('FechaAscendente')">
+                  <i class="bi bi-calendar-event me-1"></i>Fecha ↑
+                </button>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <button class="btn btn-outline-institucional w-100" onclick="ordenar('FechaDescendente')">
+                  <i class="bi bi-calendar-event me-1"></i>Fecha ↓
+                </button>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <button class="btn btn-outline-institucional w-100" onclick="ordenar('ProveedorAscendente')">
+                  <i class="bi bi-sort-alpha-down me-1"></i>Proveedor A-Z
+                </button>
+              </div>
+              <div class="col-md-6 col-lg-3">
+                <button class="btn btn-outline-institucional w-100" onclick="ordenar('ProveedorDescendente')">
+                  <i class="bi bi-sort-alpha-up me-1"></i>Proveedor Z-A
+                </button>
+              </div>
+            </div>
+            <div id="info-ordenamiento" class="small text-muted mb-2"></div>
+            <div id="tabla-ordenar"></div>
+          </section>
+
+          <!-- MODIFICAR -->
+          <section id="seccion-modificar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-pencil-square me-2"></i>Modificar factura</h2>
+            <p class="text-muted small">Ingrese el código. Deje los campos vacíos para conservar su valor actual.</p>
+            <form id="form-modificar" class="row g-3" novalidate>
+              <div class="col-12">
+                <label for="mod-codigo" class="form-label">Código de la factura *</label>
+                <input type="text" class="form-control" id="mod-codigo"
+                       placeholder="F001-9999" maxlength="20" required>
+                <div class="invalid-feedback" id="error-mod-codigo"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="mod-ruc" class="form-label">Nuevo RUC (opcional)</label>
+                <input type="text" class="form-control" id="mod-ruc" inputmode="numeric" maxlength="11">
+                <div class="invalid-feedback" id="error-mod-ruc"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="mod-proveedor" class="form-label">Nuevo proveedor (opcional)</label>
+                <input type="text" class="form-control" id="mod-proveedor" maxlength="100">
+                <div class="invalid-feedback" id="error-mod-proveedor"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="mod-fecha" class="form-label">Nueva fecha (opcional)</label>
+                <input type="text" class="form-control" id="mod-fecha" maxlength="10">
+                <div class="invalid-feedback" id="error-mod-fecha"></div>
+              </div>
+              <div class="col-12">
+                <label for="mod-observacion" class="form-label">Nueva observación (opcional)</label>
+                <input type="text" class="form-control" id="mod-observacion" maxlength="60">
+                <div class="invalid-feedback" id="error-mod-observacion"></div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-warning">
+                  <i class="bi bi-pencil me-1"></i>Modificar factura
+                </button>
+              </div>
+              <div class="col-12">
+                <p id="resultado-modificar" class="fw-semibold" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </section>
+
+          <!-- ELIMINAR -->
+          <section id="seccion-eliminar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-trash me-2"></i>Eliminar factura</h2>
+            <div class="alert alert-warning">
+              <i class="bi bi-exclamation-triangle me-1"></i>
+              La eliminación es definitiva y el código no se reutiliza.
+            </div>
+            <form id="form-eliminar" class="row g-2">
+              <div class="col-md-8">
+                <input type="text" class="form-control" id="eliminar-codigo"
+                       placeholder="Código a eliminar (ej. F001-9999)" maxlength="20" required>
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-danger w-100">
+                  <i class="bi bi-trash me-1"></i>Eliminar
+                </button>
+              </div>
+            </form>
+            <div id="resultado-eliminar" class="mt-3"></div>
+          </section>
+
+          <!-- EXPORTAR -->
+          <section id="seccion-exportar" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-file-earmark-excel me-2"></i>Exportar a Excel</h2>
+            <p class="text-muted small">El archivo se descarga automáticamente.</p>
+            <form id="form-exportar" class="row g-2">
+              <div class="col-md-8">
+                <label for="exportar-cantidad" class="form-label">
+                  Cantidad de registros (más recientes primero). Dejar vacío = todos.
+                </label>
+                <input type="number" class="form-control" id="exportar-cantidad" min="1">
+              </div>
+              <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">
+                  <i class="bi bi-download me-1"></i>Descargar .xlsx
+                </button>
+              </div>
+            </form>
+            <p id="resultado-exportar" class="mt-3 fw-semibold" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- AUDITORÍA -->
+          <section id="seccion-auditoria" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-journal-text me-2"></i>Historial de auditoría</h2>
+            <form id="form-auditoria" class="row g-2 mb-3">
+              <div class="col-md-4">
+                <label for="auditoria-cantidad" class="form-label small">Eventos a mostrar</label>
+                <input type="number" class="form-control" id="auditoria-cantidad"
+                       value="30" min="1" max="500">
+              </div>
+              <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-institucional">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Recargar
+                </button>
+              </div>
+            </form>
+            <div id="tabla-auditoria"></div>
+          </section>
+
+          <!-- USUARIOS -->
+          <section id="seccion-usuarios" class="seccion" hidden>
+            <h2 class="mb-3"><i class="bi bi-people me-2"></i>Gestión de usuarios</h2>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h3 class="h6 mb-3">Crear nuevo usuario</h3>
+                    <form id="form-crear-usuario" class="row g-2" novalidate>
+                      <div class="col-12">
+                        <input type="text" class="form-control" id="nuevo-usuario"
+                               placeholder="Nombre (3 a 30 caracteres)" maxlength="30" required>
+                        <div class="invalid-feedback" id="error-nuevo-usuario"></div>
+                      </div>
+                      <div class="col-12">
+                        <div class="input-group">
+                          <input type="password" class="form-control" id="nueva-clave"
+                                 placeholder="Contraseña (mín. 15, se aceptan espacios y símbolos)" maxlength="60" required>
+                          <button type="button" class="btn btn-outline-secondary btn-ojito"
+                                  onclick="alternarClave('nueva-clave', this)">
+                            <i class="bi bi-eye"></i>
+                          </button>
+                        </div>
+                        <div class="invalid-feedback" id="error-nueva-clave"></div>
+                      </div>
+                      <div class="col-12">
+                        <select class="form-select" id="nuevo-rol" required>
+                          <option value="">Seleccione rol</option>
+                          <option value="SuperAdministrador">SuperAdministrador</option>
+                          <option value="Administrador">Administrador</option>
+                          <option value="Registrador">Registrador</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-institucional w-100">Crear usuario</button>
+                      </div>
+                      <div class="col-12">
+                        <p id="resultado-crear-usuario" class="small fw-semibold" role="status" aria-live="polite"></p>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h3 class="h6 mb-3">Usuarios existentes</h3>
+                    <div id="lista-usuarios"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica propia -->
+  <script src="js/app.js"></script>
+</body>
+</html>
