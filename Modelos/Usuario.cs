@@ -14,5 +14,3 @@ public class Usuario
     public string ClaveSal { get; set; } = "";
     public RolUsuario Rol { get; set; }
 }
-
-{}

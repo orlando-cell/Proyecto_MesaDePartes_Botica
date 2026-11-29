@@ -207,4 +207,6 @@ public static class RutasApi
 // Clases para recibir JSON del navegador
 public class DatosLogin { public string Usuario { get; set; } = ""; public string Clave { get; set; } = ""; }
 public class DatosFactura { public string Ruc { get; set; } = ""; public string Proveedor { get; set; } = ""; public string Fecha { get; set; } = ""; public string Observacion { get; set; } = ""; }
-public class DatosUsuario { public string Usuario { get; set; } = ""; public strings
+public class DatosUsuario { public string Usuario { get; set; } = ""; public string Clave { get; set; } = ""; public string Rol { get; set; } = ""; }
+public class DatosRol { public string Rol { get; set; } = ""; }
+public class DatosClave { public string Clave { get; set; } = ""; }
